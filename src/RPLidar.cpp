@@ -10,9 +10,12 @@ RPLidar::~RPLidar() {
     end();
 }
 
-bool RPLidar::begin(HardwareSerial& serialPort, uint32_t baudrate) {
+bool RPLidar::begin(HardwareSerial& serialPort, uint32_t baudrate, int8_t rxPin, int8_t txPin) {
     _serial = &serialPort;
-    _serial->begin(baudrate);
+    if (rxPin >= 0 && txPin >= 0)
+        _serial->begin(baudrate, SERIAL_8N1, rxPin, txPin);
+    else
+        _serial->begin(baudrate, SERIAL_8N1);
     _scanning = false;
     return true;
 }
@@ -110,6 +113,9 @@ bool RPLidar::waitPoint(RPLidarMeasurement& measurement, uint32_t timeout) {
 
 bool RPLidar::_sendCommand(uint8_t cmd, const void* payload, uint8_t payloadSize) {
     if (!_serial) return false;
+
+    // Discard any stale RX bytes before sending so the response parser starts clean
+    while (_serial->available()) _serial->read();
 
     rplidar_cmd_packet_t pkt;
     pkt.syncByte = RPLIDAR_CMD_SYNC_BYTE;

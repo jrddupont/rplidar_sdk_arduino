@@ -108,10 +108,16 @@ public:
      * Call this from setup() before any other method.
      *
      * @param serialPort  Hardware serial port connected to the sensor
-     * @param baudrate    Sensor baud rate (default 115200)
+     * @param baudrate    Sensor baud rate — must match your model:
+     *                    115200 (A1/A2/A3) | 256000 (S1) | 460800 (C1) | 1000000 (S2/S3)
+     * @param rxPin       RX GPIO pin (-1 = hardware default)
+     * @param txPin       TX GPIO pin (-1 = hardware default)
      * @return true on success
      */
-    bool begin(HardwareSerial& serialPort, uint32_t baudrate = RPLIDAR_DEFAULT_BAUDRATE);
+    bool begin(HardwareSerial& serialPort,
+               uint32_t baudrate = RPLIDAR_DEFAULT_BAUDRATE,
+               int8_t rxPin = -1,
+               int8_t txPin = -1);
 
     /** Release the serial port. */
     void end();

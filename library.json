@@ -1,0 +1,21 @@
+{
+  "name": "RPLidar",
+  "version": "0.1.0",
+  "description": "Arduino driver for Slamtec RPLIDAR sensors (UART interface).",
+  "keywords": ["rplidar", "lidar", "slamtec", "uart", "sensor"],
+  "license": "BSD-2-Clause",
+  "homepage": "",
+  "repository": {
+    "type": "git",
+    "url": ""
+  },
+  "authors": [
+    {
+      "name": "",
+      "maintainer": true
+    }
+  ],
+  "frameworks": "arduino",
+  "platforms": "*",
+  "headers": "RPLidar.h"
+}
